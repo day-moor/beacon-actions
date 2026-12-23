@@ -1,0 +1,13 @@
+name: Beacon notify
+description: Posts a build notification to a webhook
+inputs:
+  webhook:
+    description: Webhook URL
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        curl -X POST "${{ inputs.webhook }}" \
+          -d "{\"text\": \"${{ github.event.head_commit.message }}\"}"
